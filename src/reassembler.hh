@@ -1,7 +1,8 @@
 #pragma once
 
 #include "byte_stream.hh"
-
+#include <cstdint>
+#include <map>
 #include <string>
 
 class Reassembler
@@ -31,4 +32,9 @@ public:
 
   // How many bytes are stored in the Reassembler itself?
   uint64_t bytes_pending() const;
+
+private:
+  std::map<uint64_t, std::string> pending {};
+  uint64_t eof_index { 0 };
+  bool has_eof_ { false };
 };
